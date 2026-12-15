@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LinkLens settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🔗 LinkLens settings</h1>
+
+      <section>
+        <h2>Hover preview</h2>
+        <label class="row">
+          <span>Preview links on hover</span>
+          <input type="checkbox" id="enabled" />
+        </label>
+
+        <label class="row">
+          <span>Automatically expand short links on hover</span>
+          <input type="checkbox" id="autoExpand" />
+        </label>
+        <p class="hint">
+          Contacts listed shorteners and their destinations. Turn off for manual
+          expansion only.
+        </p>
+        <label class="row">
+          <span>Warn when link text names a different domain</span>
+          <input type="checkbox" id="warnMismatch" />
+        </label>
+        <label class="row col">
+          <span>Hover delay: <b id="delayVal">450</b> ms</span>
+          <input type="range" id="hoverDelay" min="150" max="1200" step="50" />
+        </label>
+      </section>
+
+      <section>
+        <h2>Right-click menu</h2>
+        <label class="row">
+          <span>Show “Inspect &amp; copy clean link” on links</span>
+          <input type="checkbox" id="contextMenu" />
+        </label>
+      </section>
+
+      <section>
+        <h2>Threat detection</h2>
+        <label class="row">
+          <span>Enable phishing / threat detection</span>
+          <input type="checkbox" id="threatIntel" />
+        </label>
+        <label class="row">
+          <span
+            >Use local threat database (PhishTank feed, synced
+            periodically)</span
+          >
+          <input type="checkbox" id="useLocalDb" />
+        </label>
+        <div class="db-status" id="dbStatus">Loading database status…</div>
+        <div class="btn-row">
+          <button id="updateDb" class="ghost">Update now</button>
+        </div>
+        <p class="hint">
+          The database is downloaded to your device and all lookups happen
+          locally. A URL missing from the database is <b>not</b> proven safe.
+        </p>
+      </section>
+
+      <section>
+        <h2>Heuristics</h2>
+        <p class="hint">
+          Local checks that flag <i>suspicious</i> URL shapes. These are hints,
+          not proof of phishing.
+        </p>
+        <label class="row"
+          ><span>Punycode / internationalized domains</span
+          ><input type="checkbox" data-heur="punycode"
+        /></label>
+        <label class="row"
+          ><span>Look-alike / homograph domains</span
+          ><input type="checkbox" data-heur="lookalike"
+        /></label>
+        <label class="row"
+          ><span>Suspicious domain / subdomain structure</span
+          ><input type="checkbox" data-heur="suspiciousDomain"
+        /></label>
+        <label class="row"
+          ><span>Raw IP address hosts</span
+          ><input type="checkbox" data-heur="ipHost"
+        /></label>
+        <label class="row"
+          ><span>“@” tricks in URLs</span
+          ><input type="checkbox" data-heur="atSign"
+        /></label>
+        <label class="row"
+          ><span>Deep subdomain chains</span
+          ><input type="checkbox" data-heur="deepSubdomains"
+        /></label>
+        <label class="row"
+          ><span>Very long URLs</span
+          ><input type="checkbox" data-heur="longUrl"
+        /></label>
+        <label class="row"
+          ><span>Heavily encoded URLs</span
+          ><input type="checkbox" data-heur="encoded"
+        /></label>
+        <label class="row"
+          ><span>Unusual ports</span><input type="checkbox" data-heur="port"
+        /></label>
+        <label class="row"
+          ><span>Credentials embedded in URL</span
+          ><input type="checkbox" data-heur="credentials"
+        /></label>
+        <p class="hint">
+          Expansion shows the observed destination. Intermediate HTTP redirects
+          and the exact hop count are unavailable.
+        </p>
+      </section>
+
+      <section>
+        <h2>Shortener domains</h2>
+        <p class="hint">
+          One domain per line. Links on these hosts are labeled as short links.
+          Subdomains match automatically (e.g. <code>www.bit.ly</code>).
+        </p>
+        <textarea id="shorteners" rows="10" spellcheck="false"></textarea>
+        <div class="btn-row">
+          <button id="resetShorteners" class="ghost">Restore defaults</button>
+        </div>
+      </section>
+
+      <div class="btn-row sticky">
+        <button id="save" class="primary">Save</button>
+        <button id="resetAll" class="ghost">Reset everything</button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <section class="privacy">
+        <h2>Privacy</h2>
+        <p>
+          Automatic short-link previews and manual expansion contact the link
+          and follow redirects without cookies. Those servers can see your
+          request. Only the source and destination hostnames, time and warning
+          level are saved for recent redirects.
+        </p>
+        <p>
+          Optional database refreshes download PhishTank data. A missing match
+          does not establish safety.
+        </p>
+      </section>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

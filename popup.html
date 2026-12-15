@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="content.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <span class="logo">🔗</span>
+        <div>
+          <div class="title">LinkLens</div>
+          <div class="subtitle">see where links really go</div>
+        </div>
+        <label class="switch" title="Enable / disable LinkLens">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <form id="lookup">
+        <label for="url">Inspect a link locally</label>
+        <div>
+          <input
+            id="url"
+            type="url"
+            placeholder="https://example.com"
+            required
+            autocomplete="off"
+          /><button id="inspect">Inspect</button>
+        </div>
+      </form>
+      <div id="result"></div>
+      <div class="section">
+        <div class="section-title row">
+          <span>Recent expansions</span>
+          <button id="clear" class="link-btn">clear</button>
+        </div>
+        <div id="history" class="history">
+          <div class="empty">No redirects recorded.</div>
+        </div>
+      </div>
+
+      <div class="section dbline" id="dbline">Threat database: …</div>
+
+      <button id="options" class="options-btn">Settings</button>
+    </div>
+    <script src="lib/card.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
